@@ -11,7 +11,11 @@ class FichasScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lotes = ref.watch(lotesProvider);
 
-    if (lotes.isEmpty) {
+    /// Ordena pela data de fim (mais próxima primeiro)
+    final lotesOrdenados = [...lotes]
+      ..sort((a, b) => a.dataFim.compareTo(b.dataFim));
+
+    if (lotesOrdenados.isEmpty) {
       return const Center(
         child: Text(
           'Nenhuma ficha cadastrada',
@@ -22,10 +26,10 @@ class FichasScreen extends ConsumerWidget {
 
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: lotes.length,
+      itemCount: lotesOrdenados.length,
       separatorBuilder: (_, __) => const SizedBox(height: 24),
       itemBuilder: (context, index) {
-        final lote = lotes[index];
+        final lote = lotesOrdenados[index];
 
         return LoteCardWidget(
           titulo: lote.titulo,
@@ -33,6 +37,8 @@ class FichasScreen extends ConsumerWidget {
           dataInicio: lote.dataInicio,
           dataIatf: lote.dataIatf,
           dataFim: lote.dataFim,
+          diagnostico: lote.diagnostico,
+          observacoes: lote.observacoes,
         );
       },
     );

@@ -9,4 +9,8 @@ class AppColors {
   static const Color background = Colors.white;
   static const Color shadow = Colors.black12;
   static const Color veterinario = Color(0xFF2E7D32);
+
+  static const Color success = Color(0xFF2E7D32);
+  static const card = Colors.white;
+  static const textSecondary = Colors.grey;
 }
