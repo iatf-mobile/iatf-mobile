@@ -16,6 +16,8 @@ class LotesNotifier extends StateNotifier<List<LoteModel>> {
           dataInicio: DateTime(2025, 1, 4),
           dataIatf: DateTime(2025, 1, 14),
           dataFim: DateTime(2025, 1, 24),
+          diagnostico: 'Prenha',
+          observacoes: 'Animal respondeu bem ao protocolo',
         ),
       ]);
 

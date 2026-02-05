@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:iatf_mobile/modules/screens/fichas/criar_ficha_screen.dart';
 import '../colors/app_colors.dart';
 
-/// Widget responsável por criar uma nova ficha
 class NovaFichaWidget extends StatefulWidget {
   const NovaFichaWidget({super.key});
 
@@ -10,9 +10,11 @@ class NovaFichaWidget extends StatefulWidget {
 }
 
 class _NovaFichaWidgetState extends State<NovaFichaWidget> {
-  /// Ação executada ao tocar no card
   void _criarNovaFicha() {
-    // lógica futura
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CriarFichaScreen()),
+    );
   }
 
   @override
